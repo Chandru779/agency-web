@@ -20,6 +20,8 @@ export function StudioFacts() {
           {"href" in fact ? (
             <a
               href={fact.href}
+              data-analytics="contact_cta"
+              data-analytics-detail={fact.label === "Phone" ? "phone" : "email"}
               className="mt-2 block text-sm text-foreground underline-offset-4 hover:underline"
             >
               {fact.value}

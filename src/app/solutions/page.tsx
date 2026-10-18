@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { PageHero } from "@/components/layout/page-hero";
 import { eyebrowClass } from "@/components/ui/eyebrow";
 import { Container } from "@/components/layout/container";
@@ -52,6 +54,17 @@ export default function SolutionsPage() {
               </article>
             ))}
           </div>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Agencies can use miqode as external engineering capacity. Direct
+            clients can start with a scoped build or the{" "}
+            <Link
+              href="/pricing#mvp-discovery"
+              className="text-foreground underline underline-offset-4"
+            >
+              limited MVP
+            </Link>
+            .
+          </p>
         </Container>
       </Section>
       <CtaSection />

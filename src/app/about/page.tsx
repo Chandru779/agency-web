@@ -46,6 +46,11 @@ export default function AboutPage() {
             </div>
             <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
+                Clients hire us directly. Agencies hire us when they need
+                engineering capacity for delivery. In both cases the work is
+                scoped, and someone on the team is accountable for it.
+              </p>
+              <p>
                 We started it because we enjoy building technology. The next
                 generation of software will be more intelligent, more connected,
                 and more AI-native. We approach every product with modern
@@ -293,7 +298,12 @@ export default function AboutPage() {
                 You do not need a specification. You need a problem worth
                 solving and a way for us to reach you.
               </p>
-              <ButtonLink href="/start" className="mt-6">
+              <ButtonLink
+                href="/start"
+                data-analytics="contact_cta"
+                data-analytics-detail="about"
+                className="mt-6"
+              >
                 Start a project
               </ButtonLink>
             </div>

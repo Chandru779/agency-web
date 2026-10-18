@@ -14,7 +14,7 @@ export function ServicesSection() {
           <SectionHeading
             eyebrow="Services"
             title="What we build"
-            description="Four ways we help companies turn operational problems and product ideas into software that can last."
+            description="Product development, business software, AI and automation, and engineering for systems that already run."
           />
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12">
@@ -22,6 +22,8 @@ export function ServicesSection() {
             <Reveal key={service.id} delay={index * 0.06} as="article">
               <Link
                 href={`/services#${service.id}`}
+                data-analytics="service_click"
+                data-analytics-detail={service.id}
                 className="group flex h-full flex-col border border-border bg-card p-6 transition-colors hover:border-foreground/20 hover:bg-muted/40"
               >
                 <div className="flex items-start justify-between gap-4">

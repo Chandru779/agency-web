@@ -26,6 +26,7 @@ The public site is `https://miqode.com`. Canonical URLs, the sitemap, Open Graph
 Search files live next to the routes they describe:
 
 - `src/lib/seo.ts` — titles, the list of public pages, and structured data
+- `src/app/pricing/page.tsx` — engagement models and the limited MVP offer
 - `src/app/sitemap.ts` — `/sitemap.xml`
 - `src/app/robots.ts` — `/robots.txt`
 - `src/app/manifest.ts` — the site name for browsers
@@ -50,3 +51,11 @@ A new domain can take days or weeks to show up for the name “miqode”. Broad 
 - `CONTACT_TO_EMAIL` — only while the sender is `onboarding@resend.dev`. Set it to the email on your Resend account. After the domain is verified, remove it. Enquiries then go to `hello.miqode@gmail.com`.
 
 While those values are missing, `npm run dev` returns a configuration error and does not treat the enquiry as sent. In production the visitor sees a generic failure instead of that setup detail.
+
+## Pricing
+
+`/pricing` explains four engagements and a limited MVP. The listed price of that MVP is ₹3,999. While the offer is on, a few of these developments are free, with the feature list agreed first. A larger requirement is quoted separately. When the offer ends, the listed price applies again. Fixed-scope work starts from ₹1,50,000, engineering capacity from ₹1,50,000 per month for one mid-level engineer, and an AI workflow from ₹2,00,000. The enquiry form at `/start?intent=mvp-discovery` asks for the product idea and the first-version features before it can be sent.
+
+## Analytics
+
+Analytics is off until `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set. Events record the action and a short target, such as the intent id. They do not include the enquiry text, name, email, or phone. Create the site in Plausible, then set the domain in Vercel. Custom event names used by the site: Enquiry, Contact CTA, MVP offer, Service, and Pricing.

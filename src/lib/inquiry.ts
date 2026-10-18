@@ -29,7 +29,37 @@ export const projectIntents = [
     brief:
       "We have software that already runs the business, and it needs a stronger foundation.",
   },
+  {
+    id: "capacity",
+    label: "Engineering capacity",
+    hint: "Ongoing delivery support for a team or an agency.",
+    brief:
+      "We need ongoing engineering capacity. We can share the skills, availability, and who should own delivery.",
+  },
+  {
+    id: "fixed-scope",
+    label: "Fixed-scope work",
+    hint: "One feature, integration, or API with a written outcome.",
+    brief:
+      "We need one defined piece of work.\n\nWhat it should do:\nSystem it has to work with:",
+  },
+  {
+    id: "mvp-discovery",
+    label: "MVP development",
+    hint: "A limited first version. Free while this offer is on.",
+    brief:
+      "I would like the limited MVP.\n\nProduct idea:\nWho it is for:\nFeatures I need in the first version:",
+  },
 ] as const;
+
+const dialogIntentIds = new Set(["product", "business", "ai", "modernize"]);
+
+export function intentsFor(variant: "page" | "dialog") {
+  if (variant === "dialog") {
+    return projectIntents.filter((item) => dialogIntentIds.has(item.id));
+  }
+  return projectIntents;
+}
 
 export type InquiryValues = {
   name: string;
@@ -67,14 +97,33 @@ export function inquirySchema(variant: "page" | "dialog") {
       .trim()
       .min(8, "Add a short note about the project.")
       .max(2000, "Keep the note under 2,000 characters."),
+  }).superRefine((data, ctx) => {
+    if (mvpBriefNeedsDetail(data.intent, data.message)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["message"],
+        message:
+          "Add the product idea, who it is for, and the features you need in the first version.",
+      });
+    }
   });
 }
 
-export function intentById(id: string) {
+export function intentById(id: string | undefined) {
   return projectIntents.find((item) => item.id === id) ?? projectIntents[0];
+}
+
+export function intentFromSearchParam(value: string | string[] | undefined) {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (!raw || !projectIntents.some((item) => item.id === raw)) return undefined;
+  return raw;
 }
 
 export function isStockBrief(message: string) {
   const trimmed = message.trim();
   return projectIntents.some((item) => item.brief === trimmed);
+}
+
+export function mvpBriefNeedsDetail(intent: string, message: string) {
+  return intent === "mvp-discovery" && isStockBrief(message);
 }

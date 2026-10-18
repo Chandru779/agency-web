@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { PageHero } from "@/components/layout/page-hero";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -48,6 +50,16 @@ export default function ProcessPage() {
               </li>
             ))}
           </ol>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Scope and price are agreed before a build starts.{" "}
+            <Link
+              href="/pricing"
+              className="text-foreground underline underline-offset-4"
+            >
+              See how engagements are priced
+            </Link>
+            .
+          </p>
         </Container>
       </Section>
       <CtaSection />

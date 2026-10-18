@@ -22,7 +22,12 @@ export default function NotFound() {
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href="/">Home</ButtonLink>
-        <ButtonLink href="/start" variant="outline">
+        <ButtonLink
+          href="/start"
+          variant="outline"
+          data-analytics="contact_cta"
+          data-analytics-detail="not-found"
+        >
           Start a Project
         </ButtonLink>
       </div>
@@ -30,6 +35,10 @@ export default function NotFound() {
         Or browse{" "}
         <Link href="/services" className="underline underline-offset-4">
           services
+        </Link>{" "}
+        and{" "}
+        <Link href="/pricing" className="underline underline-offset-4">
+          pricing
         </Link>
         .
       </p>

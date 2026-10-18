@@ -101,6 +101,8 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <ButtonLink
             href="/start"
+            data-analytics="contact_cta"
+            data-analytics-detail="header"
             className={cn(
               "hidden sm:inline-flex",
               overlay && "bg-[#f2f1ed] text-ink hover:bg-white",
@@ -147,7 +149,12 @@ export function SiteHeader() {
                 ))}
               </nav>
               <div className="mt-auto border-t border-border p-4">
-                <ButtonLink href="/start" className="w-full">
+                <ButtonLink
+                  href="/start"
+                  data-analytics="contact_cta"
+                  data-analytics-detail="menu"
+                  className="w-full"
+                >
                   Start a Project
                 </ButtonLink>
               </div>

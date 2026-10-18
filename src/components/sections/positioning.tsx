@@ -18,13 +18,14 @@ export function PositioningSection() {
               Technology should solve business problems — not create new ones.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              We combine product thinking with disciplined engineering. The
-              result is software that is useful on day one, maintainable after
-              launch, and structured to scale when the business does.
+              We work with founders and product teams directly, and with
+              agencies that need engineering capacity for their clients. The
+              work is scoped, useful on day one, and structured so it can still
+              be maintained after launch.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              That means fewer throwaway builds, clearer scope, and systems that
-              still make sense a year later.
+              That means a clear boundary around what we will build, fewer
+              throwaway builds, and systems that still make sense a year later.
             </p>
           </div>
         </Reveal>

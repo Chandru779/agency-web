@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 
+import { AnalyticsEvents } from "@/components/analytics/analytics";
 import { LeadDialog } from "@/components/inquiry/lead-dialog";
+import { analyticsDomain, analyticsScriptSrc } from "@/lib/analytics";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { rootMetadata } from "@/lib/seo";
@@ -27,6 +30,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const analytics = analyticsDomain();
+
   return (
     <html
       lang="en"
@@ -45,6 +50,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <LeadDialog />
+        {analytics ? (
+          <>
+            <Script id="plausible-queue" strategy="beforeInteractive">
+              {`window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}`}
+            </Script>
+            <Script
+              defer
+              strategy="afterInteractive"
+              data-domain={analytics}
+              src={analyticsScriptSrc()}
+            />
+          </>
+        ) : null}
+        <AnalyticsEvents />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/sections/hero";
 import { PositioningSection } from "@/components/sections/positioning";
 import { ProcessSection } from "@/components/sections/process";
 import { ServicesSection } from "@/components/sections/services";
+import { MvpOfferBand } from "@/components/sections/mvp-offer";
 import { WhyUsSection } from "@/components/sections/why-us";
 import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <CapabilitiesSection />
       <ProcessSection />
       <WhyUsSection />
+      <MvpOfferBand />
       <CtaSection />
     </>
   );

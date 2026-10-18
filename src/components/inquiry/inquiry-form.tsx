@@ -11,11 +11,13 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { track } from "@/lib/analytics";
+import { mvpDiscoveryOffer } from "@/content/engagements";
 import {
   inquirySchema,
   intentById,
+  intentsFor,
   isStockBrief,
-  projectIntents,
   type InquiryValues,
 } from "@/lib/inquiry";
 import { site } from "@/lib/site";
@@ -42,15 +44,23 @@ export function InquiryForm({
   id,
   variant,
   onSuccess,
+  initialIntent,
 }: {
   id: string;
   variant: "page" | "dialog";
   onSuccess?: () => void;
+  initialIntent?: string;
 }) {
   const schema = useMemo(() => inquirySchema(variant), [variant]);
+  const intents = useMemo(() => intentsFor(variant), [variant]);
+  const starting = intentById(variant === "page" ? initialIntent : undefined);
+  const visibleStart = intents.some((item) => item.id === starting.id)
+    ? starting
+    : intents[0];
   const [sent, setSent] = useState(false);
+  const [sentIntent, setSentIntent] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [intent, setIntent] = useState<string>(projectIntents[0].id);
+  const [intent, setIntent] = useState<string>(visibleStart.id);
   const successRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const form = useForm<InquiryValues>({
@@ -60,8 +70,8 @@ export function InquiryForm({
       email: "",
       phone: "",
       company: "",
-      intent: projectIntents[0].id,
-      message: projectIntents[0].brief,
+      intent: visibleStart.id,
+      message: visibleStart.brief,
     },
   });
 
@@ -92,15 +102,16 @@ export function InquiryForm({
 
   function sendAnother() {
     setSent(false);
+    setSentIntent(null);
     setSubmitError(null);
-    setIntent(projectIntents[0].id);
+    setIntent(visibleStart.id);
     form.reset({
       name: "",
       email: "",
       phone: "",
       company: "",
-      intent: projectIntents[0].id,
-      message: projectIntents[0].brief,
+      intent: visibleStart.id,
+      message: visibleStart.brief,
     });
   }
 
@@ -144,7 +155,9 @@ export function InquiryForm({
         return;
       }
 
+      setSentIntent(values.intent);
       setSent(true);
+      track("Enquiry", { intent: values.intent });
       onSuccess?.();
     } catch {
       setSubmitError(visitorError);
@@ -167,6 +180,12 @@ export function InquiryForm({
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Thanks for reaching out. We&apos;ll be in touch.
         </p>
+        {sentIntent === mvpDiscoveryOffer.id ? (
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            This request is for a limited MVP. We confirm the feature list
+            before any work starts. Sending the form does not start the build.
+          </p>
+        ) : null}
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           We reply {site.responseTime.toLowerCase()}.
         </p>
@@ -182,6 +201,8 @@ export function InquiryForm({
           {variant === "page" ? (
             <a
               href={site.phoneHref}
+              data-analytics="contact_cta"
+              data-analytics-detail="phone"
               className="inline-flex h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium hover:bg-muted"
             >
               Call {site.phone}
@@ -224,13 +245,13 @@ export function InquiryForm({
             variant === "dialog" ? "grid-cols-2" : "sm:grid-cols-2",
           )}
         >
-          {projectIntents.map((item) => {
+          {intents.map((item) => {
             const selected = intent === item.id;
             return (
               <label
                 key={item.id}
                 className={cn(
-                  "cursor-pointer px-3 py-3 transition-colors",
+                  "cursor-pointer px-3 py-3 transition-colors focus-within:relative focus-within:z-10 focus-within:outline focus-within:outline-2 focus-within:outline-offset-[-2px] focus-within:outline-ring",
                   selected
                     ? "bg-foreground text-background"
                     : "bg-background text-foreground hover:bg-muted/70",
@@ -265,6 +286,30 @@ export function InquiryForm({
           </p>
         ) : null}
       </fieldset>
+
+      {variant === "page" && intent === mvpDiscoveryOffer.id ? (
+        <div className="border border-border bg-muted/40 px-4 py-4 text-sm leading-relaxed text-muted-foreground">
+          <p className="font-medium text-foreground">
+            What this request includes
+          </p>
+          <p className="mt-2">
+            A small first version, limited to the features we agree before
+            work starts. Extra features, hosting, and third-party costs are
+            separate. Listed price {mvpDiscoveryOffer.listedPrice} (about{" "}
+            {mvpDiscoveryOffer.listedUsd}). A few of
+            these are free while the offer is on. We confirm the feature list
+            before any work starts.
+          </p>
+          <p className="mt-2">
+            <Link
+              href="/pricing#mvp-discovery"
+              className="text-foreground underline underline-offset-4"
+            >
+              Read the full boundary
+            </Link>
+          </p>
+        </div>
+      ) : null}
 
       <div
         className={cn(
@@ -401,8 +446,9 @@ export function InquiryForm({
             id={`${id}-message-hint`}
             className="block text-sm leading-relaxed text-muted-foreground"
           >
-            The note matches the option you chose. Edit it with anything we
-            should know.
+            {intent === mvpDiscoveryOffer.id
+              ? "Replace the prompts with the product idea, who it is for, and the features you need."
+              : "The note matches the option you chose. Edit it with anything we should know."}
           </span>
         ) : null}
         {errors.message ? (
@@ -455,6 +501,8 @@ export function InquiryForm({
         ) : (
           <a
             href={site.phoneHref}
+            data-analytics="contact_cta"
+            data-analytics-detail="phone"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             Or call {site.phone}

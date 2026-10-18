@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ButtonLink } from "@/components/ui/button-link";
 import { eyebrowClass } from "@/components/ui/eyebrow";
 import { HeroVisual } from "@/components/visuals/hero-visual";
@@ -24,27 +26,38 @@ export function HeroSection() {
             )}
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
-            From SaaS products and AI-powered applications to custom business
-            platforms, we turn complex problems into scalable software.
+            We design and build SaaS products, AI integrations, workflow
+            automation, and the APIs and cloud systems behind them.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink
               href="/start"
+              data-analytics="contact_cta"
+              data-analytics-detail="hero"
               className="bg-[#f4f4f2] text-[#0c0d0c] hover:bg-white"
             >
               Start a Project
             </ButtonLink>
             <ButtonLink
-              href="/process"
+              href="/services"
+              data-analytics="service_click"
+              data-analytics-detail="hero"
               variant="outline"
               className="border-white/18 bg-transparent text-[#f4f4f2] hover:bg-white/8 hover:text-white"
             >
-              See our process
+              Explore services
             </ButtonLink>
           </div>
           <p className="mt-8 max-w-md text-sm leading-relaxed text-white/60">
-            For startups and growing businesses that need a serious engineering
-            partner — not a freelancer, and not a feature factory.
+            For founders, product teams, and agencies that need a clear scope
+            and engineering they can hold accountable.{" "}
+            <Link
+              href="/pricing"
+              className="text-white/85 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
+            >
+              See engagement options
+            </Link>
+            .
           </p>
         </div>
         <div className="hero-visual-enter relative min-w-0">

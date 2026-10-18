@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { projectIntents } from "@/lib/inquiry";
+import { mvpBriefNeedsDetail, projectIntents } from "@/lib/inquiry";
 
 const intentIds = new Set<string>(projectIntents.map((item) => item.id));
 
@@ -18,6 +18,15 @@ const contactRequestSchema = z.object({
     .trim()
     .refine((value) => intentIds.has(value)),
   message: z.string().trim().min(8).max(2000),
+}).superRefine((data, ctx) => {
+  if (mvpBriefNeedsDetail(data.intent, data.message)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["message"],
+      message:
+        "Add the product idea, who it is for, and the features you need in the first version.",
+    });
+  }
 });
 
 export type ContactEnquiry = {

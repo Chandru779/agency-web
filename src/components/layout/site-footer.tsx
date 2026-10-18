@@ -27,13 +27,15 @@ export function SiteFooter() {
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7 md:grid-cols-3">
-            <div>
+            <div className="min-w-0">
               <p className={`${eyebrowClass} text-background/55`}>Services</p>
               <ul className="mt-5 space-y-3">
                 {footerNav.services.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      data-analytics="service_click"
+                      data-analytics-detail={item.href}
                       className="text-sm text-background/80 transition-colors hover:text-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-background/40"
                     >
                       {item.label}
@@ -42,13 +44,19 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className={`${eyebrowClass} text-background/55`}>Company</p>
               <ul className="mt-5 space-y-3">
                 {footerNav.company.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      data-analytics={
+                        item.href === "/start" ? "contact_cta" : undefined
+                      }
+                      data-analytics-detail={
+                        item.href === "/start" ? "footer" : undefined
+                      }
                       className="text-sm text-background/80 transition-colors hover:text-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-background/40"
                     >
                       {item.label}
@@ -57,14 +65,16 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-            <div className="col-span-2 sm:col-span-1">
+            <div className="col-span-2 min-w-0 sm:col-span-1">
               <p className={`${eyebrowClass} text-background/55`}>Contact</p>
               <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-1">
                 <ul className="space-y-3">
                   <li>
                     <a
                       href={`mailto:${site.email}`}
-                      className="text-sm text-background/80 transition-colors hover:text-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-background/40"
+                      data-analytics="contact_cta"
+                      data-analytics-detail="email"
+                      className="block text-sm break-words text-background/80 transition-colors hover:text-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-background/40"
                     >
                       {site.email}
                     </a>
@@ -72,13 +82,15 @@ export function SiteFooter() {
                   <li>
                     <a
                       href={site.phoneHref}
+                      data-analytics="contact_cta"
+                      data-analytics-detail="phone"
                       className="text-sm text-background/80 transition-colors hover:text-background focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-background/40"
                     >
                       {site.phone}
                     </a>
                   </li>
                 </ul>
-                <p className="text-sm leading-relaxed text-background/70">
+                <p className="text-sm leading-relaxed break-words text-background/70">
                   {site.address.street}, {site.address.city}{" "}
                   {site.address.postalCode}
                 </p>

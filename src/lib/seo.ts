@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from "next";
 
+import { engagements } from "@/content/engagements";
 import { site } from "@/lib/site";
 
 const googleVerification = "FwBV-RYHTG11eaF4wcYuY57b6EKKNgn0o_ImqJ94UKU";
@@ -8,6 +9,7 @@ export const indexablePaths = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/services", changeFrequency: "monthly", priority: 0.8 },
   { path: "/solutions", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/process", changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/start", changeFrequency: "monthly", priority: 0.6 },
@@ -139,12 +141,29 @@ export function organizationJsonLd() {
           availableLanguage: "English",
         },
         serviceType: [
-          "Product development",
+          "AI engineering",
+          "AI integration",
+          "Workflow automation",
           "SaaS development",
           "Custom business software",
-          "AI-powered applications",
-          "Software modernization",
+          "API and backend engineering",
+          "Cloud applications",
+          "Dedicated engineering support",
         ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Engagements",
+          itemListElement: [
+            ...engagements.map((item) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: item.title,
+                description: item.problem,
+              },
+            })),
+          ],
+        },
       },
       {
         "@type": "WebSite",

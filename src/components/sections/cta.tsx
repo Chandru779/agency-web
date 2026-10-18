@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { eyebrowClass } from "@/components/ui/eyebrow";
 import { SectionWave } from "@/components/visuals/section-wave";
+import { site } from "@/lib/site";
 
 export function CtaSection() {
   return (
@@ -17,12 +18,14 @@ export function CtaSection() {
             Have a software problem worth solving?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-white/65 sm:text-lg">
-            Tell us what you are building. We will help you understand the best
-            path from idea to production.
+            Tell us what you are building. We reply{" "}
+            {site.responseTime.toLowerCase()} with a clear next step.
           </p>
           <div className="mt-8">
             <ButtonLink
               href="/start"
+              data-analytics="contact_cta"
+              data-analytics-detail="closing"
               className="bg-[#f4f4f2] text-[#0c0d0c] hover:bg-white"
             >
               Start a Project

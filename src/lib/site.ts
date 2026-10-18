@@ -3,9 +3,9 @@ export const site = {
   legalName: "miqode",
   tagline: "We build software that moves businesses forward.",
   shortDescription:
-    "Software engineering partner for startups and growing businesses.",
+    "Software engineering for founders, product teams, and agencies.",
   description:
-    "miqode is a software engineering studio in Bengaluru. We build SaaS products, AI-powered applications, and custom business platforms for startups and growing businesses.",
+    "Bengaluru software studio for SaaS, AI integration, workflow automation, APIs, and cloud applications. For founders, product teams, and agencies.",
   url: "https://miqode.com",
   email: "hello.miqode@gmail.com",
   phone: "+91 63618 52500",
@@ -42,6 +42,7 @@ export const site = {
 export const navigation = [
   { href: "/services", label: "Services" },
   { href: "/solutions", label: "Solutions" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/process", label: "Process" },
   { href: "/about", label: "About" },
 ] as const;
@@ -54,9 +55,11 @@ export const footerNav = {
     { href: "/services#modernization", label: "Modernization" },
   ],
   company: [
-    { href: "/about", label: "About" },
+    { href: "/solutions", label: "Solutions" },
+    { href: "/pricing", label: "Pricing" },
     { href: "/process", label: "Process" },
-    { href: "/services", label: "Services" },
+    { href: "/about", label: "About" },
+    { href: "/start", label: "Start a project" },
   ],
 } as const;
 

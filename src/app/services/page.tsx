@@ -55,10 +55,15 @@ export default function ServicesPage() {
             </article>
           ))}
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">
-            Looking for a specific industry or engagement model?{" "}
-            <Link href="/solutions" className="underline underline-offset-4">
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            These are services we take on now. A public case study appears only
+            when a client has agreed to it. Looking for who we work with?{" "}
+            <Link href="/solutions" className="text-foreground underline underline-offset-4">
               See solutions by audience
+            </Link>
+            . For how an engagement is priced, including the limited MVP,{" "}
+            <Link href="/pricing" className="text-foreground underline underline-offset-4">
+              see pricing
             </Link>
             .
           </p>
