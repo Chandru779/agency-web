@@ -36,7 +36,7 @@ export function HeroSection() {
               data-analytics-detail="hero"
               className="bg-[#f4f4f2] text-[#0c0d0c] hover:bg-white"
             >
-              Start a Project
+              Start a project
             </ButtonLink>
             <ButtonLink
               href="/services"

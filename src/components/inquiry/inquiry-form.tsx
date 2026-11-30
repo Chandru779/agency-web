@@ -26,8 +26,7 @@ import { cn } from "@/lib/utils";
 const controlClass =
   "h-11 rounded-md border-border bg-background px-3 text-base shadow-none md:text-sm";
 
-const visitorError =
-  "Something went wrong while sending your message. Please try again.";
+const visitorError = `Something went wrong while sending your message. Please try again, or email ${site.email} directly.`;
 
 function failureCopy(
   status: number,

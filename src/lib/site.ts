@@ -7,10 +7,10 @@ export const site = {
   description:
     "Bengaluru software studio for SaaS, AI integration, workflow automation, APIs, and cloud applications. For founders, product teams, and agencies.",
   url: "https://miqode.com",
-  email: "hello.miqode@gmail.com",
+  email: "info@miqode.com",
   phone: "+91 63618 52500",
   phoneHref: "tel:+916361852500",
-  hours: "Monday to Monday, 10:00–18:30 IST",
+  hours: "Monday to Saturday, 10:00–18:30 IST",
   responseTime: "Within one business day",
   locale: "en_IN",
   address: {

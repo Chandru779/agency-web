@@ -37,7 +37,7 @@ export default function GlobalError({
             The site hit a problem.
           </h1>
           <p style={{ lineHeight: 1.6, marginTop: "1rem" }}>
-            Refresh the page, or return home and try the enquiry again.
+            Refresh the page, or return home and try again. If it keeps happening, email info@miqode.com.
           </p>
           {error.digest ? (
             <p style={{ fontSize: "0.875rem", marginTop: "0.75rem" }}>

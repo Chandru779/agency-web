@@ -39,7 +39,7 @@ export const engagements = [
     priceLabel: mvpDiscoveryOffer.introductoryPrice,
     struckPrice: mvpDiscoveryOffer.listedPrice,
     priceKind: "intro" as const,
-    usdNote: "About $0 · listed $42",
+    usdNote: "Listed ₹3,999 (about $42)",
     priceHint: "Limited features, for now",
     includes: [
       "Feature list agreed first",
@@ -131,7 +131,7 @@ export const engagements = [
     pricing:
       "₹1,50,000 (about $1,579) per month is the starting rate for one mid-level engineer, for at least one month. It is not a team price. Senior, AI, or infrastructure work is quoted from the skills you need. Availability, notice, and what happens at the end of the month are in the proposal.",
     next: {
-      label: "Request support",
+      label: "Request capacity",
       href: "/start?intent=capacity",
       analytics: "pricing_cta",
     },
@@ -169,7 +169,7 @@ export const engagements = [
     pricing:
       "Starts from ₹2,00,000 (about $2,105) for one workflow, one main integration, a way to tell a good result from a bad one, and a deployment you can run. More systems, private data, or a security review moves the price. This fee is the implementation. Model, API, and hosting costs are identified separately.",
     next: {
-      label: "Discuss AI",
+      label: "Scope a workflow",
       href: "/start?intent=ai",
       analytics: "pricing_cta",
     },

@@ -104,7 +104,7 @@ export function SiteFooter() {
             © {year} {site.legalName}. All rights reserved.
           </p>
           <p className="text-xs text-background/50">
-            Software engineering for startups and growing businesses.
+            Made in {site.address.city}. Write to us at {site.email}.
           </p>
         </div>
       </Container>

@@ -23,7 +23,7 @@ Read the page and the shared pieces it uses: `Section`, `PageHero`, `Container`,
 
 ## Content
 
-- Facts live in `src/lib/site.ts`: email `hello.miqode@gmail.com`, phone `+91 63618 52500`, hours, response time, Nagarbhavi studio address, founder years, co-founder years, head of engineering years, and team size. Do not invent a name, a client logo, or a quote.
+- Facts live in `src/lib/site.ts`: email `info@miqode.com` (the only address for agency communication), phone `+91 63618 52500`, hours, response time, Nagarbhavi studio address, founder years, co-founder years, head of engineering years, and team size. Do not invent a name, a client logo, or a quote.
 - The founder is Chandrashekar. Co-founder and Head of Engineering are separate roles; describe them by role until a name is provided. Head of Engineering is ex-Flipkart. The team is 5–10 people.
 - Practice-project asides ("what we will not do") should be rewritten as client-facing copy. Keep the honesty: no fictional case studies.
 

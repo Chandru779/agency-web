@@ -54,8 +54,8 @@ export function MvpOfferBand() {
               </span>
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              About {mvpDiscoveryOffer.introductoryUsd} · listed{" "}
-              {mvpDiscoveryOffer.listedUsd}
+              Listed {mvpDiscoveryOffer.listedPrice} (about{" "}
+              {mvpDiscoveryOffer.listedUsd})
             </p>
           </div>
         </div>

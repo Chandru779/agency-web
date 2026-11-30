@@ -120,7 +120,16 @@ export default async function StartPage({
               <Link href="/about" className="text-foreground underline underline-offset-4">
                 about page
               </Link>
-              . You can also write {site.email} directly.
+              . You can also write to{" "}
+              <a
+                href={`mailto:${site.email}`}
+                data-analytics="contact_cta"
+                data-analytics-detail="email"
+                className="text-foreground underline underline-offset-4"
+              >
+                {site.email}
+              </a>{" "}
+              directly.
             </p>
           </aside>
         </Container>

@@ -163,7 +163,7 @@ function unverifiedSenderMessage(error: unknown) {
 
 function enquiryText(enquiry: ContactEnquiry) {
   return [
-    "New Project Enquiry — Miqode",
+    "New project enquiry — miqode",
     "",
     `Name: ${display(enquiry.name)}`,
     `Email: ${enquiry.email}`,
@@ -199,7 +199,7 @@ function enquiryHtml(enquiry: ContactEnquiry) {
   <body style="margin:0;padding:32px 16px;background:#f6f4ef;color:#1c1b19;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;">
     <div style="max-width:560px;margin:0 auto;background:#fffcf7;border:1px solid #e4e0d8;padding:28px 28px 32px;">
       <p style="margin:0;color:#2f6d66;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;">miqode</p>
-      <h1 style="margin:12px 0 0;font-size:22px;line-height:1.3;font-weight:600;">New Project Enquiry — Miqode</h1>
+      <h1 style="margin:12px 0 0;font-size:22px;line-height:1.3;font-weight:600;">New project enquiry — miqode</h1>
       <table role="presentation" style="width:100%;margin-top:20px;border-collapse:collapse;">${details}</table>
       <p style="margin:24px 0 8px;color:#5c5852;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;">Message</p>
       <p style="margin:0;white-space:pre-wrap;font-size:15px;line-height:1.6;">${escapeHtml(enquiry.message)}</p>
@@ -213,13 +213,14 @@ function acknowledgementText(name: string) {
   return [
     greeting,
     "",
-    "Thanks for reaching out to Miqode.",
+    "Thanks for reaching out to miqode.",
     "",
     "We've received your project enquiry and our team will review it shortly.",
     "",
-    "We'll get back to you with the next steps.",
+    `We'll reply ${site.responseTime.toLowerCase()} with the next steps. If you want to add anything in the meantime, reply to this email or write to ${site.email}.`,
     "",
-    "— Team Miqode",
+    "— Team miqode",
+    `${site.email} · ${site.phone} · ${site.url.replace("https://", "")}`,
   ].join("\n");
 }
 
@@ -231,10 +232,11 @@ function acknowledgementHtml(name: string) {
     <div style="max-width:560px;margin:0 auto;background:#fffcf7;border:1px solid #e4e0d8;padding:28px 28px 32px;">
       <p style="margin:0;color:#2f6d66;font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;">miqode</p>
       <p style="margin:20px 0 0;font-size:15px;line-height:1.6;">${greeting}</p>
-      <p style="margin:16px 0 0;font-size:15px;line-height:1.6;">Thanks for reaching out to Miqode.</p>
+      <p style="margin:16px 0 0;font-size:15px;line-height:1.6;">Thanks for reaching out to miqode.</p>
       <p style="margin:16px 0 0;font-size:15px;line-height:1.6;">We've received your project enquiry and our team will review it shortly.</p>
-      <p style="margin:16px 0 0;font-size:15px;line-height:1.6;">We'll get back to you with the next steps.</p>
-      <p style="margin:24px 0 0;font-size:15px;line-height:1.6;">— Team Miqode</p>
+      <p style="margin:16px 0 0;font-size:15px;line-height:1.6;">We'll reply ${escapeHtml(site.responseTime.toLowerCase())} with the next steps. If you want to add anything in the meantime, reply to this email or write to <a href="mailto:${site.email}" style="color:#2f6d66;">${site.email}</a>.</p>
+      <p style="margin:24px 0 0;font-size:15px;line-height:1.6;">— Team miqode</p>
+      <p style="margin:20px 0 0;padding-top:16px;border-top:1px solid #e4e0d8;color:#5c5852;font-size:13px;line-height:1.6;">${site.email} · ${escapeHtml(site.phone)} · <a href="${site.url}" style="color:#5c5852;">${site.url.replace("https://", "")}</a></p>
     </div>
   </body>
 </html>`;
@@ -258,7 +260,7 @@ export async function deliverEnquiry(
       from: enquiryFrom(enquiry, config.verifiedFrom),
       to: config.inbox,
       replyTo: enquiry.email,
-      subject: "New Project Enquiry — Miqode",
+      subject: `New project enquiry — ${enquiry.intentLabel}`,
       html: enquiryHtml(enquiry),
       text: enquiryText(enquiry),
     });
@@ -282,7 +284,7 @@ export async function deliverEnquiry(
       from: `miqode <${config.verifiedFrom}>`,
       to: enquiry.email,
       replyTo: site.email,
-      subject: "We've received your enquiry — Miqode",
+      subject: "We've received your enquiry — miqode",
       html: acknowledgementHtml(enquiry.name),
       text: acknowledgementText(enquiry.name),
     });

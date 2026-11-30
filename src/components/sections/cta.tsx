@@ -21,15 +21,23 @@ export function CtaSection() {
             Tell us what you are building. We reply{" "}
             {site.responseTime.toLowerCase()} with a clear next step.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
             <ButtonLink
               href="/start"
               data-analytics="contact_cta"
               data-analytics-detail="closing"
               className="bg-[#f4f4f2] text-[#0c0d0c] hover:bg-white"
             >
-              Start a Project
+              Start a project
             </ButtonLink>
+            <a
+              href={`mailto:${site.email}`}
+              data-analytics="contact_cta"
+              data-analytics-detail="email"
+              className="text-sm text-white/70 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              or email {site.email}
+            </a>
           </div>
         </Reveal>
       </Container>

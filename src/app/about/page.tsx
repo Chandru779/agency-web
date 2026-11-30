@@ -336,8 +336,17 @@ export default function AboutPage() {
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               The studio is in {site.address.city}. Client work is not limited
-              to the city — we work with teams wherever the product is. Phone
-              and street details below are the public contact for the studio.
+              to the city — we work with teams wherever the product is. Email{" "}
+              <a
+                href={`mailto:${site.email}`}
+                data-analytics="contact_cta"
+                data-analytics-detail="email"
+                className="text-foreground underline underline-offset-4"
+              >
+                {site.email}
+              </a>{" "}
+              is the best way to reach us, and every enquiry is answered from
+              that address.
             </p>
             <div className="mt-6">
               <StudioFacts />

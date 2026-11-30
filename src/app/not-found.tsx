@@ -17,8 +17,8 @@ export default function NotFound() {
         This page is not here.
       </h1>
       <p className="mt-4 max-w-md text-muted-foreground">
-        The URL may have changed, or it never existed. Head back to the agency
-        site.
+        The link may have changed, or the page never existed. Head back home,
+        or pick up from one of the pages below.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href="/">Home</ButtonLink>
@@ -28,7 +28,7 @@ export default function NotFound() {
           data-analytics="contact_cta"
           data-analytics-detail="not-found"
         >
-          Start a Project
+          Start a project
         </ButtonLink>
       </div>
       <p className="mt-8 text-sm text-muted-foreground">
